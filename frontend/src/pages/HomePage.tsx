@@ -14,6 +14,8 @@ import StudioPage from './StudioPage'
 import MakeupPage from './MakeupPage'
 import LandingPage from './LandingPage'
 import Icon, { type IconName } from '../components/Icon'
+import pinkBow from '../themes/pink-house-bow.svg'
+import '../themes/etude3-refined.css'
 
 const pages = [
   { id: 'home', label: '홈', icon: 'home' },
@@ -133,14 +135,24 @@ export default function HomePage() {
     if (!(event.target instanceof window.Element) || !event.target.closest('a[href="#/makeup"]')) return
     if (studioExport.current?.()) event.preventDefault()
   }
+  const isHome = current.page === 'home'
   return <div className="app-shell">
     <a className="skip-link" href="#page-content" onClick={event => { event.preventDefault(); document.getElementById('page-content')?.focus() }}>본문으로 이동</a>
     <aside className="tablet-sidebar" onClick={handleSidebarClick}>
-      <a href="#/home" className="tablet-brand" aria-label="BOA 홈">BOA<span>분석 · 추천</span></a>
+      <a href="#/home" className="tablet-brand" aria-label="BOA 홈">
+        <img className="etude3-mark" src={pinkBow} alt="" width="34" height="22" />
+        BOA
+      </a>
       <nav className="app-nav" aria-label="주요 메뉴">{sidebarPages.map(page => <a key={page.id} href={`#/${page.id}`} aria-current={current.page === page.id ? 'page' : undefined}><Icon name={page.icon as IconName} size={23} /><span>{page.label}</span></a>)}</nav>
     </aside>
     <div className="workspace">
-      <header className="tablet-topbar"><span>{pages.find(page => page.id === current.page)?.label}</span><div><span className={`connection-badge ${health?.db ? 'connected' : ''}`}><i />{health?.db ? '연결됨' : '연결 확인 필요'}</span><a href="#/start" className="account-link" aria-label="계정 화면 열기"><Icon name="user" size={20} />{actor ? actorNames[actor.kind] : '계정'}</a></div></header>
+      <header className={`tablet-topbar${isHome ? ' etude3-home-topbar' : ''}`}>
+        {!isHome && <span>{pages.find(page => page.id === current.page)?.label}</span>}
+        <div>
+          <span className={`connection-badge ${health?.db ? 'connected' : ''}`}><i />{health?.db ? '연결됨' : '연결 확인 필요'}</span>
+          <a href="#/start" className="account-link" aria-label="계정 화면 열기"><Icon name="user" size={20} />{actor ? actorNames[actor.kind] : '계정'}</a>
+        </div>
+      </header>
     <main id="page-content" tabIndex={-1}>
     {(healthError || actorError) && <div role="alert" className="error-box">{healthError && `서비스 연결 실패: ${healthError}`}{actorError && ` 세션 확인 실패: ${actorError}`} <button onClick={() => { void refreshHealth(); void refreshActor() }}>연결 다시 확인</button></div>}
     <div className="page-content">

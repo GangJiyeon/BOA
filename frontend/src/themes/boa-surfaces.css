@@ -1,0 +1,230 @@
+/* Shared BOA surfaces; the powder palette and layout layer refine them. */
+:root[data-boa-theme='pink-house-powder'] {
+  --ink: #38242c;
+  --muted: #6e5360;
+  --green: #7b3b50; /* Existing shared action token. */
+  --line: #e1cfd3;
+  --paper: #fffaf7;
+  --tint: #f4e5e8;
+  --warm: #f4e9da;
+  --atelier-canvas: #f8f0eb;
+  --atelier-accent-hover: #602b3f;
+  --atelier-border-strong: #b68996;
+  --atelier-field: #fcf5f2;
+  --atelier-gold: #ebcbac;
+  --atelier-serif: 'Noto Serif CJK KR', 'Noto Serif KR', 'Nanum Myeongjo', 'Batang', Georgia, serif;
+  --atelier-shadow: 0 4px 16px #4f23300b;
+  color: var(--ink);
+  background: var(--atelier-canvas);
+
+  body { background: var(--atelier-canvas); }
+  ::selection { background: #eed0db; color: var(--ink); }
+  :focus-visible, .upload-button:focus-within { outline-color: var(--green); }
+  input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color: var(--green); }
+
+  .tablet-sidebar {
+    background: linear-gradient(155deg, #fffaf7 10%, #f7e8e9 100%);
+    border-color: var(--line);
+  }
+  .tablet-brand {
+    font: 600 42px/.97 Georgia, serif;
+    letter-spacing: .115em;
+    color: #542d3d;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 15px;
+  }
+  .tablet-brand span { font: 500 .75rem/1.6 system-ui, sans-serif; letter-spacing: .1em; margin-top: 9px; }
+  .tablet-sidebar .app-nav a { color: var(--muted); border-radius: 10px; }
+  .tablet-sidebar .app-nav a:hover { color: var(--green); background: var(--tint); }
+  .tablet-sidebar .app-nav a[aria-current='page'] {
+    background: #edd6df;
+    color: #592b3d;
+    box-shadow: inset 0 0 0 1px #dfb9c6;
+  }
+  .tablet-topbar { background: var(--paper); }
+  .tablet-topbar > span { font-weight: 650; }
+  .tablet-topbar .account-link { padding-inline: 12px; border: 1px solid var(--line); border-radius: 999px; }
+  .tablet-topbar .account-link:hover { background: var(--tint); }
+  .app-footer { color: var(--muted); }
+
+  /* The decorative panel has no effect on navigation or on the classic home. */
+  .tablet-home-heading {
+    position: relative;
+    min-height: 232px;
+    padding: 34px clamp(24px, 4vw, 56px);
+    justify-content: flex-start;
+    background: radial-gradient(ellipse at 76% 22%, #92586b, transparent 52%), linear-gradient(116deg, #542b3e 15%, #6f3c50 100%);
+    border: 1px solid #793e52;
+    border-radius: 18px;
+    color: #fff8f3;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: 0 12px 34px #693b4326;
+  }
+  .tablet-home-heading::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 8px;
+    border: 1px solid #ebcbac61;
+    border-radius: 12px;
+    pointer-events: none;
+  }
+  .tablet-home-heading::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 8px 10px 0 auto;
+    width: min(56%, 490px);
+    pointer-events: none;
+  }
+  .tablet-home-heading > div { max-width: 54%; }
+  .tablet-home-heading h1 {
+    font: 650 clamp(32px, 4vw, 55px)/1.27 var(--atelier-serif);
+    letter-spacing: -.065em;
+    word-break: keep-all;
+  }
+  .tablet-home-heading p { margin-top: 10px; color: #f3dce2; font-size: .975rem; word-break: keep-all; }
+  .tablet-mode-label {
+    position: absolute;
+    inset: auto auto 25px clamp(24px, 4vw, 56px);
+    color: var(--atelier-gold);
+    font-size: .75rem;
+  }
+  .tablet-mode-label svg { width: 16px; height: 16px; }
+
+  .service-tile {
+    min-height: 215px;
+    background: var(--paper);
+    border-color: var(--line);
+    border-radius: 14px;
+    box-shadow: var(--atelier-shadow);
+    transition: background-color .15s, border-color .15s, box-shadow .15s;
+  }
+  .service-tile.primary-tile { background: #f6e5e9; border-color: #e9ccd4; }
+  .service-tile:hover, .service-tile.primary-tile:hover {
+    border-color: var(--atelier-border-strong);
+    box-shadow: 0 7px 20px #59334416;
+  }
+  .service-tile:active { background: #efdae1; }
+  .tile-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid #e6cbd3;
+    box-shadow: inset 0 0 0 3px #fffaf7;
+    color: var(--green);
+    background: var(--tint);
+  }
+  .tile-icon svg { width: 23px; height: 23px; }
+  .service-tile h2 { margin-top: 14px; }
+  .tile-action { border-color: var(--line); color: var(--green); font-weight: 650; }
+
+  .page-intro { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .page-intro h2, .cosmetic-preview .page-intro h2 {
+    font-family: var(--atelier-serif);
+    font-weight: 650;
+    letter-spacing: -.06em;
+    word-break: keep-all;
+  }
+  .eyebrow, .section-kicker { color: var(--green); }
+  .step-number { color: var(--green); background: var(--tint); }
+
+  .form-card, .score-card, .product-card, .hair-card, .result-overview > div, .cosmetic-preview .options-panel {
+    background: var(--paper);
+    border-color: var(--line);
+    box-shadow: var(--atelier-shadow);
+  }
+  .flow-steps, .analysis-actionbar { background: var(--paper); }
+  .flow-steps li { color: var(--muted); }
+  .flow-steps li[aria-current='step'] { background: var(--tint); color: var(--green); }
+  .flow-steps li.complete { color: var(--green); }
+
+  .field input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color']), select, textarea {
+    background: var(--atelier-field);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  input::placeholder, textarea::placeholder { color: var(--muted); }
+  button:not(:where(.secondary, .text-button, .remove-photo, .account-delete-button, .swatch, .makeup-look-card, .makeup-swatches button, .makeup-brow-grid button, .category-filters button, .studio-entry button[aria-pressed='false'])):hover:not(:disabled),
+  .button:not(.secondary):hover { background-color: var(--atelier-accent-hover); }
+  button.secondary, .button.secondary, .tie-more-button { border-color: var(--atelier-border-strong); }
+  button.secondary:hover:not(:disabled), .button.secondary:hover, .remove-photo:hover:not(:disabled), .tie-more-button:hover:not(:disabled) {
+    background: var(--tint);
+  }
+  .category-filters button, .studio-entry .button-row button[aria-pressed='false'] { background: var(--paper); }
+  .category-filters button:hover:not(:disabled), .studio-entry .button-row button[aria-pressed='false']:hover { background: var(--tint); color: var(--green); }
+  .category-filters button[aria-pressed='true'], .category-filters.makeup-part-tabs button[aria-selected='true'] { background: var(--green); color: #fff; }
+  .category-filters button[aria-pressed='true']:hover:not(:disabled),
+  .category-filters.makeup-part-tabs button[aria-selected='true']:hover:not(:disabled) { background: var(--atelier-accent-hover); color: #fff; }
+
+  .upload-zone, .cosmetic-preview .upload-zone { background: var(--atelier-field); border-color: var(--atelier-border-strong); }
+  .upload-zone.dragging, .cosmetic-preview .upload-zone.dragging { background: var(--tint); border-color: var(--green); }
+  .portrait-guide, .photo-tip, .upload-zone > p, .developer-tools > summary, .cosmetic-preview .filter-details summary { color: var(--muted); }
+  .upload-icon, .feature-icon { background: var(--tint); color: var(--green); border-color: var(--line); }
+  .photo-frame, .photo-preview img, .photo-display-error { background: #f3e7e5; }
+  .camera-dialog { background: var(--paper); }
+  .camera-dialog::backdrop { background: #2e1428bb; }
+  .camera-view { background: #271b24; }
+
+  .moisture-choice { background: var(--atelier-field); }
+  .moisture-choice:has(input:checked) { background: var(--tint); border-color: var(--atelier-border-strong); }
+  .moisture-panel .moisture-reading { background: var(--tint); border-color: var(--line); }
+  .moisture-panel .moisture-reading > strong { color: var(--green); }
+  .moisture-panel .moisture-heading > span, .moisture-panel .moisture-note,
+  .moisture-panel .moisture-reading > span, .moisture-panel .moisture-details summary { color: var(--muted); }
+  .moisture-panel .moisture-details, .cosmetic-preview .developer-tools { border-color: var(--line); }
+
+  .recent-strip, .empty-box, .face-result, .result-shortcut, .scope-details, .request-progress, .metric-input {
+    background: var(--tint);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  .spinner { border-color: var(--line); border-top-color: var(--green); }
+  .session-note, .photo-count-note {
+    background: var(--tint);
+    border-color: var(--atelier-border-strong);
+    color: var(--muted);
+  }
+  .result-overview span, .recommendation-reason, .brand-name, .hair-rank, .studio-style small { color: var(--muted); }
+  .category-pill { background: var(--tint); color: var(--green); }
+  .daily-care-badge, .match-score { color: var(--green); }
+  .score-card.needs-care .category-pill { background: #f7e8d1; color: #704b23; }
+  .score-card.unmeasured { background: var(--atelier-field); color: var(--muted); }
+  .score-card progress { background: var(--tint); }
+  .score-card progress::-webkit-progress-bar { background: var(--tint); }
+  .score-card progress::-webkit-progress-value { background: #a8657c; }
+  .score-card progress::-moz-progress-bar { background: #a8657c; }
+  .score-card.needs-care progress::-webkit-progress-value { background: #b18855; }
+  .score-card.needs-care progress::-moz-progress-bar { background: #b18855; }
+  .product-visual { background: linear-gradient(160deg, #f8ebea, #f2e1e5); }
+  .product-type { background: var(--paper); color: var(--green); }
+  .image-placeholder { background: var(--tint); color: var(--muted); }
+  .product-card .image-placeholder { background: transparent; color: var(--muted); }
+  .studio-style, .makeup-brow-grid button { background: var(--paper); }
+  .studio-style img, .studio-style .image-placeholder, .hair-image { background: var(--tint); }
+  .ingredient-tags span { border-color: var(--line); background: var(--atelier-field); color: var(--muted); }
+  .product-card .product-actions a, .account-preferences, .account-withdraw { border-color: var(--line); }
+
+  @media (max-width: 999px) {
+    .service-tile { min-height: 195px; }
+    .tablet-home-heading { min-height: 203px; }
+  }
+  @media (max-width: 600px) {
+    .tablet-brand { font-size: 29px; margin-bottom: 9px; padding-bottom: 10px; }
+    .tablet-brand span { margin-top: 0; }
+    .tablet-sidebar .app-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tablet-sidebar .app-nav a { min-height: 55px; justify-content: center; font-size: .75rem; }
+    .tablet-sidebar .app-nav a svg { width: 20px; height: 20px; }
+    .tablet-home-heading { min-height: 168px; padding: 22px; }
+    .tablet-home-heading::after { width: 56%; right: 2px; opacity: .68; }
+    .tablet-home-heading > div { max-width: 61%; }
+    .tablet-home-heading h1 { font-size: 31px; }
+    .tablet-home-heading p { font-size: .875rem; }
+    .service-tile { min-height: 165px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .service-tile { transition: none; }
+  }
+}
