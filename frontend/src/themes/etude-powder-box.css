@@ -1,0 +1,108 @@
+/* Etude 3: powder packaging, rose lacquer and a warm cream ground. */
+:root[data-boa-theme='pink-house-powder'] {
+  --ink: #442c33;
+  --muted: #6d525a;
+  --green: #8b3454;
+  --line: #e8d5d5;
+  --paper: #fffaf4;
+  --tint: #f4dce1;
+  --warm: #fff0e1;
+  --atelier-canvas: #faf1eb;
+  --atelier-accent-hover: #70213f;
+  --atelier-border-strong: #af7485;
+  --atelier-field: #fff6f1;
+  --atelier-shadow: 0 5px 15px #6b354510;
+  --powder-trim: #cda49e;
+  --powder-font: 'Noto Serif CJK KR', 'Batang', Georgia, serif;
+
+  body { background: var(--atelier-canvas); }
+  ::selection { background: #efd1db; color: var(--ink); }
+  .tablet-sidebar { background: linear-gradient(165deg, #fff7ec 12%, #f3dee2 98%); }
+  .tablet-brand { color: #703448; border-color: var(--powder-trim); }
+  .tablet-sidebar .app-nav a { border-radius: 8px; }
+  .tablet-sidebar .app-nav a[aria-current='page'] {
+    background: var(--green);
+    color: #fff;
+    box-shadow: inset 0 0 0 3px #8b3454, inset 0 0 0 4px #ca8d9b;
+  }
+  .tablet-topbar { background: #fff9f0; }
+
+  .tablet-home-heading {
+    min-height: 285px;
+    margin-bottom: 24px;
+    padding: 29px clamp(28px, 4vw, 56px);
+    border: 1px solid var(--powder-trim);
+    border-radius: 13px;
+    background: linear-gradient(107deg, #fff7ed 26%, #fbe7e3 70%, #f6dce1);
+    color: var(--ink);
+    box-shadow: 0 6px 22px #7d4a4717;
+  }
+  .tablet-home-heading::before {
+    inset: 7px;
+    border: 1px solid #c4919266;
+    border-radius: 8px;
+  }
+  .tablet-home-heading::after {
+    inset: 8px 4px 4px auto;
+    width: min(60%, 555px);
+    background: url('./etude-powder-box.svg') right bottom / contain no-repeat;
+  }
+  .tablet-home-heading > div { max-width: 48%; }
+  .pink-house-sign {
+    display: inline-block;
+    margin-bottom: 13px;
+    padding: 4px 11px;
+    border-block: 1px solid var(--powder-trim);
+    color: #783c52;
+    font: 700 .78rem/1.55 Georgia, serif;
+    letter-spacing: .09em;
+    white-space: nowrap;
+  }
+  .tablet-home-heading h1 {
+    font: 720 clamp(34px, 4vw, 54px)/1.21 var(--powder-font);
+    letter-spacing: -.065em;
+  }
+  .tablet-home-heading p, .tablet-mode-label { color: var(--muted); }
+  .tablet-mode-label { left: clamp(28px, 4vw, 56px); }
+
+  .service-tile {
+    border-color: var(--line);
+    border-radius: 11px;
+    background: var(--paper);
+  }
+  .service-tile.primary-tile { background: #f8e6e9; border-color: #e5c0c8; }
+  .service-tile[href='#/skin'] {
+    border-top: 3px solid #984666;
+    box-shadow: 0 5px 14px #77344f17;
+  }
+  .service-tile[href='#/hair'] { background: #f9eeec; }
+  .service-tile:active { background: var(--tint); }
+  .tile-icon {
+    border-color: #d9acae;
+    background: #f1d9dd;
+    box-shadow: inset 0 0 0 3px #fff2e9;
+    border-radius: 50% 50% 46% 46% / 57% 57% 43% 43%;
+  }
+  .tile-action { border-top-color: #d7b3b7; }
+  .page-intro h2, .cosmetic-preview .page-intro h2 { font-family: var(--powder-font); }
+  .flow-steps li[aria-current='step'] { box-shadow: inset 0 -2px #b8758c; }
+  .cosmetic-preview .upload-zone, .upload-zone { background: #fff4ea; }
+  .cosmetic-preview .upload-zone.dragging, .upload-zone.dragging { background: var(--tint); }
+  .product-visual { background: linear-gradient(155deg, #fff2e5, #f4dbe0); }
+
+  @media (max-width: 999px) {
+    .tablet-home-heading { min-height: 232px; }
+  }
+  @media (max-width: 600px) {
+    .tablet-home-heading { min-height: 182px; padding: 19px 17px; }
+    .tablet-home-heading > div { max-width: 55%; }
+    .tablet-home-heading::after { inset: 24px -9% 9px auto; width: 69%; }
+    .tablet-home-heading h1 { font-size: clamp(26px, 7.4vw, 34px); }
+    .tablet-home-heading p { font-size: .8rem; }
+    .pink-house-sign { font-size: .64rem; padding-inline: 5px; margin-bottom: 7px; }
+  }
+  @media (forced-colors: active) {
+    .tablet-sidebar .app-nav a[aria-current='page'] { border: 1px solid Highlight; color: LinkText; }
+    .tablet-home-heading::after, .pink-house-sign { display: none; }
+  }
+}

@@ -1,0 +1,159 @@
+@font-face {
+  font-family: 'BOA Pretendard';
+  src: url('./fonts/PretendardVariable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 45 920;
+  font-display: swap;
+}
+
+/* Extra specificity keeps Etude 3 consistent with the original or bright-pink palette. */
+html:root[data-boa-theme='pink-house-powder'] {
+  --powder-font: 'BOA Pretendard', Pretendard, 'Malgun Gothic', system-ui, sans-serif;
+  --green: #a63360;
+  --atelier-accent-hover: #86254b;
+  --atelier-canvas: #fff6f8;
+  --paper: #fffbfc;
+  --line: #efd8e0;
+  --powder-trim: #d9a8b8;
+  font-family: var(--powder-font);
+
+  .tablet-sidebar { background: linear-gradient(160deg, #fff9f7 12%, #fae6ed); }
+  .tablet-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 1px 8px 17px;
+    font: 840 2.12rem/.98 var(--powder-font);
+    letter-spacing: .055em;
+    color: #722a49;
+    border-bottom: 1px solid var(--line);
+  }
+  .etude3-mark { flex-shrink: 0; }
+  .tablet-topbar.etude3-home-topbar {
+    justify-content: flex-end;
+    min-height: 0;
+    padding-block: 6px 0;
+    border-bottom: 0;
+    background: transparent;
+  }
+  .etude3-home-topbar .account-link { background: var(--paper); }
+  .etude3-home-topbar .account-link:hover { background: var(--tint); }
+  .tablet-sidebar .app-nav a { font-weight: 580; }
+  .tablet-sidebar .app-nav a[aria-current='page'] {
+    font-weight: 690;
+    box-shadow: inset 0 0 0 1px #d27b9c;
+  }
+
+  .tablet-home-heading {
+    min-height: clamp(217px, 23vw, 276px);
+    margin-bottom: 20px;
+    background: linear-gradient(107deg, #fff9f6 22%, #fce9ed 70%, #f9dce7);
+    box-shadow: 0 6px 22px #7d3d5511;
+  }
+  .tablet-home-heading h1 {
+    font: 800 clamp(2.1rem, 4vw, 3.35rem)/1.12 var(--powder-font);
+    letter-spacing: -.055em;
+  }
+  .tablet-home-heading p {
+    font-size: .975rem;
+    font-weight: 440;
+    letter-spacing: -.012em;
+  }
+  .pink-house-sign {
+    color: #903d5d;
+    font: 690 .72rem/1.65 var(--powder-font);
+    letter-spacing: .105em;
+    text-transform: uppercase;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .service-tile {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    gap: 5px 14px;
+    min-height: 136px;
+    padding: 17px 19px 14px;
+    border-color: #ecd5de;
+    border-radius: 13px;
+    box-shadow: 0 5px 14px #763f5510;
+  }
+  .service-tile.primary-tile { background: #fff1f5; border-color: #edcad7; }
+  .service-tile[href='#/skin'] { border-top: 2px solid #c47394; }
+  .service-tile:hover, .service-tile.primary-tile:hover { border-color: #c6819b; }
+  .service-tile:active, .service-tile.primary-tile:active { background: #fae6ee; }
+  .tile-top { grid-area: 1 / 1 / 3 / 2; }
+  .tile-icon {
+    width: 44px;
+    height: 44px;
+    border-color: #e5bac9;
+    background: #f9e1ea;
+    box-shadow: inset 0 0 0 3px #fff8fa;
+  }
+  .tile-icon svg { width: 22px; height: 22px; }
+  .service-tile h2 {
+    margin: 2px 0 0;
+    font-size: 1.12rem;
+    font-weight: 730;
+    letter-spacing: -.035em;
+  }
+  .service-tile p {
+    margin: 0 0 6px;
+    font-size: .875rem;
+    font-weight: 440;
+    line-height: 1.5;
+  }
+  .tile-action {
+    grid-column: 1 / -1;
+    margin-top: 5px;
+    padding-top: 9px;
+    border-top-color: #ecd6de;
+    font-size: .85rem;
+    font-weight: 660;
+  }
+  .tile-action svg { width: 17px; height: 17px; }
+
+  .page-intro h2, .cosmetic-preview .page-intro h2 {
+    font-family: var(--powder-font);
+    font-weight: 760;
+    letter-spacing: -.043em;
+  }
+  .image-placeholder span { font-family: var(--powder-font); font-weight: 780; }
+
+  @media (max-width: 850px) {
+    .service-tile { grid-template-columns: 37px minmax(0, 1fr); column-gap: 9px; padding-inline: 13px; }
+    .tile-icon { width: 37px; height: 37px; }
+  }
+  @media (max-width: 650px) {
+    .tablet-home-heading { min-height: 181px; }
+    .tablet-home-heading h1 { font-size: clamp(1.7rem, 7.4vw, 2.12rem); }
+    .tablet-home-heading p { font-size: .84rem; }
+    .pink-house-sign { font-size: .61rem; }
+    .service-grid { gap: 10px; }
+    .service-tile {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      min-height: 145px;
+      padding: 11px 10px 10px;
+    }
+    .service-tile h2 { font-size: .98rem; }
+    .service-tile p { font-size: .8rem; }
+    .tile-action { margin-top: auto; font-size: .79rem; }
+  }
+  @media (max-width: 600px) {
+    .tablet-brand { font-size: 1.72rem; margin-bottom: 7px; padding: 0 2px 9px; }
+    .etude3-mark { width: 28px; height: auto; }
+    .tablet-sidebar .app-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tablet-sidebar .app-nav a { min-height: 52px; justify-content: center; }
+  }
+  @media (max-width: 330px) {
+    .service-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+}
