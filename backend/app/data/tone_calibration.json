@@ -2,22 +2,26 @@
   "profiles": {
     "galaxybook": {
       "shade_method": "l",
-      "l_offset": -3.35,
+      "l_offset": -3.15,
       "b_scale": 1.94,
-      "n": 4,
-      "mae_fit": 0.152,
-      "mae_cross_validation": 0.215,
+      "n": 6,
+      "mae_fit": 0.47,
+      "mae_cross_validation": 0.67,
       "files": [
         "rwd.png=22.5",
         "dxg.png=23",
+        "dxg2.png=23",
         "tqd.png=21",
+        "tqd2.png=21",
         "raw2.png=23"
       ],
       "excluded": [
-        "raw.png=23 (양볼 밝기 비율 0.816, 조명 치우침으로 피부 분석 거부)"
+        "rwd2.png=22.5 (양볼 밝기 비율 0.838, 피부 분석 거부)",
+        "raw.png=23 (양볼 밝기 비율 0.816, 피부 분석 거부)",
+        "raw3.png=23 (양볼 밝기 비율 0.819, 피부 분석 거부)"
       ],
-      "note": "2026-12-02 전시장(나무 천장·큰 창) 촬영, 시연 장소 확정. 쿠션 호수는 명도 L*로 추정(shade_method=l). ITA 방식은 노란 기(b*)가 낮게 찍힌 tqd를 12호로 크게 틀려 L*로 변경. b_scale은 L* 방식에서 쓰이지 않음(ITA로 되돌릴 때 rwd·dxg·raw2 기준 l_offset 6.45, b_scale 1.94). 이전 강의실 ITA 보정(12장)은 tone_calibration_2026-11-30_classroom12.json.",
-      "updated": "2026-12-02T09:30:00"
+      "note": "2026-12-02 전시장(나무 천장·큰 창) 촬영 2회차(09시, 09시37분), 시연 장소 확정. 쿠션 호수는 명도 L*로 추정(shade_method=l). 같은 6장으로 ITA 방식은 교차검증 3.55호로 L*(0.67호)보다 크게 나빠 L* 유지. b_scale은 L* 방식에서 쓰이지 않음. 이전 강의실 ITA 보정(12장)은 tone_calibration_2026-11-30_classroom12.json.",
+      "updated": "2026-12-02T09:45:00"
     }
   }
 }
